@@ -9,6 +9,8 @@ class AgentState(TypedDict, total=False):
 
     history: str
 
+    memory_context: str
+
     retrieved_context: str
 
     sources: list

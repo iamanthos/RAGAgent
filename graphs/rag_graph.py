@@ -11,6 +11,10 @@ from agents.query_rewriter import (
     query_rewriter_node
 )
 
+from agents.memory_retriever import (
+    memory_retriever_node
+)
+
 from agents.retriever import (
     retriever_node
 )
@@ -29,6 +33,11 @@ builder.add_node(
 )
 
 builder.add_node(
+    "memory_retriever",
+    memory_retriever_node
+)
+
+builder.add_node(
     "retriever",
     retriever_node
 )
@@ -44,6 +53,11 @@ builder.set_entry_point(
 
 builder.add_edge(
     "query_rewriter",
+    "memory_retriever"
+)
+
+builder.add_edge(
+    "memory_retriever",
     "retriever"
 )
 

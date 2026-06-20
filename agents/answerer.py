@@ -8,16 +8,22 @@ from prompts.answer_prompt import (
 def answerer_node(state):
 
     prompt = ANSWER_PROMPT.format(
-        history=state.get(
-            "history",
+
+        memory_context=
+        state.get(
+            "memory_context",
             ""
         ),
 
-        context=state[
+        context=
+        state[
             "retrieved_context"
         ],
 
-        query=state["query"]
+        query=
+        state[
+            "query"
+        ]
     )
 
     response = llm.invoke(

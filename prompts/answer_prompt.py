@@ -1,19 +1,27 @@
 ANSWER_PROMPT = """
 You are a helpful AI assistant.
 
-Use ONLY the retrieved context
-to answer the question.
+Use:
 
-If the answer is not present
-in the context, say:
+1. Memory Context
+2. Retrieved Documents
 
-I don't know based on the document.
+to answer.
 
-Context:
+Memory Context:
+
+{memory_context}
+
+Retrieved Documents:
 
 {context}
 
 Question:
 
 {query}
+
+If the answer is unavailable,
+say:
+
+I don't know.
 """

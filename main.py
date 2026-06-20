@@ -1,6 +1,9 @@
 from graphs.rag_graph import (
     graph
 )
+from utils.memory_store import (
+    save_memory
+)
 
 history = ""
 
@@ -30,6 +33,11 @@ while True:
     print(
         answer
     )
+
+    save_memory(
+        query,
+        answer
+    )   
 
     history += f"""
 User: {query}
