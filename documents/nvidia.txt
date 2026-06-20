@@ -1,0 +1,5 @@
+NVIDIA is an American technology company.
+
+It was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem.
+
+NVIDIA is a leader in GPUs and AI computing.

@@ -9,16 +9,36 @@ def retriever_node(state):
         state["query"]
     )
 
-    context = "\n\n".join(
-        results
-    )
+    context_parts = []
 
     print(
         "\n===== RETRIEVED CHUNKS ====="
     )
 
-    print(context)
+    for item in results:
+
+        print(
+            f"\nSOURCE: {item['document']}"
+        )
+
+        print(
+            item["text"]
+        )
+
+        context_parts.append(
+            f"""
+Source:
+{item['document']}
+
+Content:
+{item['text']}
+"""
+        )
 
     return {
-        "retrieved_context": context
+
+        "retrieved_context":
+        "\n\n".join(
+            context_parts
+        )
     }

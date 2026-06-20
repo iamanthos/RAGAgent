@@ -1,0 +1,5 @@
+LangGraph is a framework for building stateful AI agents.
+
+It supports workflows, memory, conditional routing and multi-agent systems.
+
+LangGraph is built on top of LangChain.

@@ -9,7 +9,6 @@ from utils.similarity import (
     cosine_similarity
 )
 
-
 BASE_DIR = os.path.dirname(
     os.path.dirname(
         os.path.abspath(__file__)
@@ -31,9 +30,10 @@ def save_chunks(chunks):
 
         data.append(
             {
-                "text": chunk,
+                "document": chunk["document"],
+                "text": chunk["text"],
                 "embedding": create_embedding(
-                    chunk
+                    chunk["text"]
                 )
             }
         )
@@ -89,7 +89,7 @@ def search_chunks(
         scored.append(
             (
                 score,
-                item["text"]
+                item
             )
         )
 
@@ -99,6 +99,6 @@ def search_chunks(
     )
 
     return [
-        text
-        for _, text in scored[:top_k]
+        item
+        for _, item in scored[:top_k]
     ]

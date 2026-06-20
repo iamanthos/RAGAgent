@@ -1,3 +1,5 @@
+import os
+
 from utils.chunker import (
     chunk_text
 )
@@ -6,36 +8,52 @@ from utils.vector_store import (
     save_chunks
 )
 
+DOCUMENT_DIR = "documents"
 
-with open(
-    "documents/knowledge.txt",
-    "r",
-    encoding="utf-8"
-) as f:
+all_chunks = []
 
-    text = f.read()
-
-chunks = chunk_text(
-    text
-)
-
-print(
-    "\n===== CHUNKS ====="
-)
-
-for i, chunk in enumerate(
-    chunks,
-    start=1
+for filename in os.listdir(
+    DOCUMENT_DIR
 ):
 
-    print(
-        f"\nChunk {i}"
+    path = os.path.join(
+        DOCUMENT_DIR,
+        filename
     )
 
-    print(chunk)
+    with open(
+        path,
+        "r",
+        encoding="utf-8"
+    ) as f:
+
+        text = f.read()
+
+    chunks = chunk_text(
+        text
+    )
+
+    for chunk in chunks:
+
+        all_chunks.append(
+            {
+                "document": filename,
+                "text": chunk
+            }
+        )
+
+print(
+    "\n===== DOCUMENTS INDEXED ====="
+)
+
+for chunk in all_chunks:
+
+    print(
+        f"{chunk['document']} -> {chunk['text'][:50]}"
+    )
 
 save_chunks(
-    chunks
+    all_chunks
 )
 
 print(
