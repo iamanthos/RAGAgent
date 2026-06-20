@@ -29,9 +29,30 @@ for filename in os.listdir(
         ".pdf"
     ):
 
-        text = load_pdf(
+        pages = load_pdf(
             path
         )
+
+        for page in pages:
+
+            chunks = chunk_text(
+                page["text"]
+            )
+
+            for chunk in chunks:
+
+                all_chunks.append(
+                    {
+                        "document":
+                        filename,
+
+                        "page":
+                        page["page"],
+
+                        "text":
+                        chunk
+                    }
+                )
 
     elif filename.endswith(
         ".txt"
@@ -45,22 +66,24 @@ for filename in os.listdir(
 
             text = f.read()
 
-    else:
-
-        continue
-
-    chunks = chunk_text(
-        text
-    )
-
-    for chunk in chunks:
-
-        all_chunks.append(
-            {
-                "document": filename,
-                "text": chunk
-            }
+        chunks = chunk_text(
+            text
         )
+
+        for chunk in chunks:
+
+            all_chunks.append(
+                {
+                    "document":
+                    filename,
+
+                    "page":
+                    0,
+
+                    "text":
+                    chunk
+                }
+            )
 
 print(
     "\n===== DOCUMENTS INDEXED ====="
@@ -69,7 +92,8 @@ print(
 for chunk in all_chunks:
 
     print(
-        f"{chunk['document']} -> {chunk['text'][:50]}"
+        f"{chunk['document']} "
+        f"(Page {chunk['page']})"
     )
 
 save_chunks(

@@ -38,7 +38,11 @@ Current Question:
     for item in results:
 
         print(
-            f"\nSOURCE: {item['document']}"
+            f"""
+SOURCE:
+{item['document']}
+(Page {item['page']})
+"""
         )
 
         print(
@@ -46,13 +50,16 @@ Current Question:
         )
 
         sources.append(
-            item["document"]
+            f"{item['document']} (Page {item['page']})"
         )
 
         context_parts.append(
             f"""
 Source:
 {item['document']}
+
+Page:
+{item['page']}
 
 Content:
 {item['text']}

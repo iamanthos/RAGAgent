@@ -30,9 +30,20 @@ def save_chunks(chunks):
 
         data.append(
             {
-                "document": chunk["document"],
-                "text": chunk["text"],
-                "embedding": create_embedding(
+                "document":
+                chunk["document"],
+
+                "page":
+                chunk.get(
+                    "page",
+                    0
+                ),
+
+                "text":
+                chunk["text"],
+
+                "embedding":
+                create_embedding(
                     chunk["text"]
                 )
             }
@@ -107,12 +118,5 @@ def search_chunks(
             filtered.append(
                 item
             )
-
-    for score, item in scored[:5]:
-
-        print(
-            score,
-            item["document"]
-        )
 
     return filtered[:top_k]

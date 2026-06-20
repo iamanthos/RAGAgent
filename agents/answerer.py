@@ -12,9 +12,11 @@ def answerer_node(state):
             "history",
             ""
         ),
+
         context=state[
             "retrieved_context"
         ],
+
         query=state["query"]
     )
 
@@ -41,5 +43,6 @@ Sources:
 """
 
     return {
-        "answer": final_answer
+        "answer":
+        final_answer
     }

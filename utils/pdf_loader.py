@@ -7,14 +7,25 @@ def load_pdf(path):
         path
     )
 
-    text = ""
+    pages = []
 
-    for page in reader.pages:
+    for page_number, page in enumerate(
+        reader.pages,
+        start=1
+    ):
 
-        page_text = page.extract_text()
+        text = page.extract_text()
 
-        if page_text:
+        if text:
 
-            text += page_text + "\n"
+            pages.append(
+                {
+                    "page":
+                    page_number,
 
-    return text
+                    "text":
+                    text
+                }
+            )
+
+    return pages
