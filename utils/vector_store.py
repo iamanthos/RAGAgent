@@ -120,3 +120,47 @@ def search_chunks(
             )
 
     return filtered[:top_k]
+
+def semantic_search(
+    query,
+    top_k=3
+):
+
+    vectors = load_vectors()
+
+    query_embedding = create_embedding(
+        query
+    )
+
+    scored = []
+
+    for item in vectors:
+
+        score = cosine_similarity(
+            query_embedding,
+            item["embedding"]
+        )
+
+        scored.append(
+            (
+                score,
+                item
+            )
+        )
+
+    scored.sort(
+        reverse=True,
+        key=lambda x: x[0]
+    )
+    for score, item in scored[:10]:
+
+        print(
+            score,
+            item["document"],
+            item["text"][:60]
+        )
+
+    return [
+        item
+        for _, item in scored[:top_k]
+    ]
