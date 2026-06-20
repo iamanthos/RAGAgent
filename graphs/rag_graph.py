@@ -7,6 +7,10 @@ from state.agent_state import (
     AgentState
 )
 
+from agents.query_rewriter import (
+    query_rewriter_node
+)
+
 from agents.retriever import (
     retriever_node
 )
@@ -15,9 +19,13 @@ from agents.answerer import (
     answerer_node
 )
 
-
 builder = StateGraph(
     AgentState
+)
+
+builder.add_node(
+    "query_rewriter",
+    query_rewriter_node
 )
 
 builder.add_node(
@@ -31,6 +39,11 @@ builder.add_node(
 )
 
 builder.set_entry_point(
+    "query_rewriter"
+)
+
+builder.add_edge(
+    "query_rewriter",
     "retriever"
 )
 

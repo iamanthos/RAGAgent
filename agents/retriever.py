@@ -12,7 +12,7 @@ Conversation:
 
 Current Question:
 
-{state["query"]}
+{state["rewritten_query"]}
 """
 
     print(
