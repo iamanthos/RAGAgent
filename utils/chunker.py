@@ -1,20 +1,19 @@
-def chunk_text(
-    text,
-    chunk_size=100
-):
+def chunk_text(text):
+
+    paragraphs = text.split(
+        "\n\n"
+    )
 
     chunks = []
 
-    start = 0
+    for paragraph in paragraphs:
 
-    while start < len(text):
+        paragraph = paragraph.strip()
 
-        end = start + chunk_size
+        if paragraph:
 
-        chunks.append(
-            text[start:end]
-        )
-
-        start = end
+            chunks.append(
+                paragraph
+            )
 
     return chunks

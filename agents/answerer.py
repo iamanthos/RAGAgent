@@ -8,7 +8,13 @@ from prompts.answer_prompt import (
 def answerer_node(state):
 
     prompt = ANSWER_PROMPT.format(
-        context=state["retrieved_context"],
+        history=state.get(
+            "history",
+            ""
+        ),
+        context=state[
+            "retrieved_context"
+        ],
         query=state["query"]
     )
 
@@ -16,16 +22,24 @@ def answerer_node(state):
         prompt
     )
 
-    print(
-        "\n===== RAW ANSWER ====="
+    sources = "\n".join(
+        [
+            f"- {source}"
+            for source in state.get(
+                "sources",
+                []
+            )
+        ]
     )
 
-    print(
-        repr(
-            response.content
-        )
-    )
+    final_answer = f"""
+{response.content}
+
+Sources:
+
+{sources}
+"""
 
     return {
-        "answer": response.content
+        "answer": final_answer
     }

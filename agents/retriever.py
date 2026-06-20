@@ -5,8 +5,26 @@ from utils.vector_store import (
 
 def retriever_node(state):
 
+    retrieval_query = f"""
+Conversation:
+
+{state.get("history", "")}
+
+Current Question:
+
+{state["query"]}
+"""
+
+    print(
+        "\n===== RETRIEVAL QUERY ====="
+    )
+
+    print(
+        retrieval_query
+    )
+
     results = search_chunks(
-        state["query"]
+        retrieval_query
     )
 
     context_parts = []
@@ -35,10 +53,28 @@ Content:
 """
         )
 
+    sources = list(
+        {
+            item["document"]
+            for item in results
+        }
+    )
+
+    print(
+        "\n===== SOURCES ====="
+    )
+
+    print(
+        sources
+    )
+
     return {
 
         "retrieved_context":
         "\n\n".join(
             context_parts
-        )
+        ),
+
+        "sources":
+        sources
     }

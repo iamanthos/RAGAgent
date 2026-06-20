@@ -5,6 +5,10 @@ class AgentState(TypedDict, total=False):
 
     query: str
 
+    history: str
+
     retrieved_context: str
+
+    sources: list
 
     answer: str

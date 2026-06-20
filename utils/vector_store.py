@@ -98,7 +98,21 @@ def search_chunks(
         key=lambda x: x[0]
     )
 
-    return [
-        item
-        for _, item in scored[:top_k]
-    ]
+    filtered = []
+
+    for score, item in scored:
+
+        if score > 0.30:
+
+            filtered.append(
+                item
+            )
+
+    for score, item in scored[:5]:
+
+        print(
+            score,
+            item["document"]
+        )
+
+    return filtered[:top_k]
