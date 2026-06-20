@@ -29,6 +29,8 @@ Current Question:
 
     context_parts = []
 
+    sources = []
+
     print(
         "\n===== RETRIEVED CHUNKS ====="
     )
@@ -43,6 +45,10 @@ Current Question:
             item["text"]
         )
 
+        sources.append(
+            item["document"]
+        )
+
         context_parts.append(
             f"""
 Source:
@@ -53,21 +59,6 @@ Content:
 """
         )
 
-    sources = list(
-        {
-            item["document"]
-            for item in results
-        }
-    )
-
-    print(
-        "\n===== SOURCES ====="
-    )
-
-    print(
-        sources
-    )
-
     return {
 
         "retrieved_context":
@@ -76,5 +67,9 @@ Content:
         ),
 
         "sources":
-        sources
+        list(
+            set(
+                sources
+            )
+        )
     }

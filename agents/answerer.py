@@ -22,7 +22,7 @@ def answerer_node(state):
         prompt
     )
 
-    sources = "\n".join(
+    source_text = "\n".join(
         [
             f"- {source}"
             for source in state.get(
@@ -37,7 +37,7 @@ def answerer_node(state):
 
 Sources:
 
-{sources}
+{source_text}
 """
 
     return {
