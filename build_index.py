@@ -8,6 +8,10 @@ from utils.vector_store import (
     save_chunks
 )
 
+from utils.pdf_loader import (
+    load_pdf
+)
+
 DOCUMENT_DIR = "documents"
 
 all_chunks = []
@@ -21,13 +25,29 @@ for filename in os.listdir(
         filename
     )
 
-    with open(
-        path,
-        "r",
-        encoding="utf-8"
-    ) as f:
+    if filename.endswith(
+        ".pdf"
+    ):
 
-        text = f.read()
+        text = load_pdf(
+            path
+        )
+
+    elif filename.endswith(
+        ".txt"
+    ):
+
+        with open(
+            path,
+            "r",
+            encoding="utf-8"
+        ) as f:
+
+            text = f.read()
+
+    else:
+
+        continue
 
     chunks = chunk_text(
         text
